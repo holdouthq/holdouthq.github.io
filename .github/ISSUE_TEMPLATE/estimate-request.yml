@@ -1,0 +1,75 @@
+name: Send me my dormant revenue estimate
+description: A free, no-obligation estimate of the repeat work sitting in your customer list. Business details only.
+title: "Estimate request: <your company>"
+labels: ["estimate-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Anyone can read what you post here, so share business details only.
+        Never paste customer names, phone numbers, emails or exports. We build the estimate from public
+        information (years in business, review volume, typical equipment-replacement cycles) and label it an estimate.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Company website
+      placeholder: https://
+  - type: input
+    id: city
+    attributes:
+      label: City and state
+      placeholder: San Jose, CA
+    validations:
+      required: true
+  - type: dropdown
+    id: trade
+    attributes:
+      label: Trade
+      options:
+        - HVAC
+        - Plumbing
+        - HVAC and plumbing
+        - Electrical
+        - Other home service
+    validations:
+      required: true
+  - type: dropdown
+    id: crm
+    attributes:
+      label: Where your customer list lives
+      options:
+        - Jobber
+        - Housecall Pro
+        - ServiceTitan
+        - Spreadsheet
+        - Other / not sure
+  - type: dropdown
+    id: size
+    attributes:
+      label: Roughly how many past customers?
+      options:
+        - Under 1,000
+        - 1,000 to 3,000
+        - 3,000 to 7,000
+        - Over 7,000
+        - Not sure
+  - type: input
+    id: contact
+    attributes:
+      label: How should we send the estimate?
+      description: A published business email or your website's contact form. This is public, so don't use a personal address.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirm
+      options:
+        - label: I'm authorized to ask on behalf of this business, and I've shared business details only.
+          required: true
