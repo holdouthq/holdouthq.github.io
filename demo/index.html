@@ -77,8 +77,8 @@ a { color: var(--cool); }
 
 button, .button { font: 500 15px/1.2 var(--body); border-radius: 4px; padding: 9px 14px; cursor: pointer; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); text-decoration: none; display: inline-block; }
 button:hover, .button:hover { border-color: var(--ink-2); }
-button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-button.primary:hover { opacity: 0.9; }
+button.primary, .button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+button.primary:hover, .button.primary:hover { opacity: 0.9; }
 button.link { border: 0; background: none; padding: 0; color: var(--cool); text-decoration: underline; font-size: 14px; }
 input, select, textarea { font: 15px/1.4 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 7px 9px; max-width: 100%; }
 textarea { width: 100%; resize: vertical; }
@@ -482,6 +482,13 @@ footer p { max-width: 90ch; }
     <ul class="plan-counts" id="plan-counts"></ul>
     <div class="table-scroll"><table id="plan-preview"></table></div>
     <p style="margin-top:18px"><button type="button" class="primary" id="btn-export">Download send plan (CSV)</button></p>
+  </section>
+
+  <section class="step" id="estimate" aria-labelledby="h-estimate">
+    <h2 id="h-estimate">Want this on your real list?</h2>
+    <p class="intro">Holdout sends a free dormant revenue estimate for your business, built from public information and labeled as an estimate, with sample win-back messages and a compliance checklist. No data upload, no obligation.</p>
+    <p><a class="button primary" href="https://github.com/holdouthq/holdouthq.github.io/issues/new?template=estimate-request.yml" target="_blank" rel="noopener" data-count="demo-cta-estimate">Send me my dormant revenue estimate</a></p>
+    <p class="small muted">The request form is on GitHub and is public: share business details only, never customer data.</p>
   </section>
 </main>
 
@@ -1725,6 +1732,8 @@ const hourLabel = (h) => (h === 0 || h === 24 ? '12am' : h < 12 ? `${h}am` : h =
 const todayUtc = () => { const d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 function debounce(fn, ms = 150) { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; }
+/** Tell the hosting page what happened (no network here; the Holdout site counts these). */
+function emit(name) { window.dispatchEvent(new CustomEvent('drf:event', { detail: { name } })); }
 function download(name, text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
@@ -1768,6 +1777,7 @@ function ingest(text, source) {
   box.className = 'import-report';
   box.innerHTML = source.kind === 'upload' ? importSummary(report) : '';
   recompute();
+  if (source.kind === 'upload') emit('own-csv');
 }
 
 function importSummary(r) {
@@ -2143,7 +2153,7 @@ function wireEvents() {
   $('#asof').value = formatDate(state.asOf);
   $('#asof').addEventListener('change', (e) => { const d = parseDate(e.target.value); if (d) { state.asOf = d; recompute(); } });
   $('#btn-open-import').addEventListener('click', () => { $('#import').open = true; $('#import').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#file').focus(); });
-  $('#btn-synth').addEventListener('click', () => loadSynthetic(1 + Math.floor(Math.random() * 99999)));
+  $('#btn-synth').addEventListener('click', () => { loadSynthetic(1 + Math.floor(Math.random() * 99999)); emit('new-synthetic'); });
   $('#btn-download-input').addEventListener('click', () => download(state.source.kind === 'synthetic' ? `synthetic-hvac-phoenix-seed${state.source.seed}.csv` : state.source.name, state.rawCsv));
   $('#btn-template').addEventListener('click', () => download('dormant-revenue-finder-template.csv', templateCsv()));
 
@@ -2212,7 +2222,7 @@ function wireEvents() {
   $('#p-cap').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v > 0) { state.plan.smsDailyCap = v; renderExport(); } });
   $('#p-hour').value = state.plan.smsLocalHour;
   $('#p-hour').addEventListener('change', (e) => { state.plan.smsLocalHour = +e.target.value; renderTriage(); renderExport(); });
-  $('#btn-export').addEventListener('click', () => download(`send-plan-${formatDate(state.asOf)}.csv`, sendPlanCsv(currentPlan())));
+  $('#btn-export').addEventListener('click', () => { download(`send-plan-${formatDate(state.asOf)}.csv`, sendPlanCsv(currentPlan())); emit('export-plan'); });
 
   const links = [...document.querySelectorAll('.steps a')];
   const observer = new IntersectionObserver((entries) => {
@@ -2227,5 +2237,6 @@ buildStaticControls();
 wireEvents();
 loadSynthetic(2026);
 </script>
+<script src="/count.js" defer></script>
 </body>
 </html>

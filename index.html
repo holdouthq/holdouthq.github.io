@@ -54,12 +54,12 @@ footer{border-top:1px solid var(--line)}
 </head>
 <body>
 <header class="band hero"><div class="wrap">
-  <nav><b>Holdout</b><a href="demo/">Try the free demo →</a></nav>
+  <nav><b>Holdout</b><a href="demo/" data-count="cta-demo">Try the free demo →</a></nav>
   <div class="grid">
     <div>
       <h1>Win back past customers. Pay only for the jobs you wouldn't have booked anyway.</h1>
       <p class="lede">Your customer list is full of aging AC units, lapsed maintenance plans and quotes nobody followed up. Holdout finds who's due, checks who you're allowed to contact, and sends the right message — while holding back a random group, so we can measure exactly what we added. You pay a share of that measured lift. Nothing else.</p>
-      <p><a class="btn" href="demo/">See your dormant revenue</a> &nbsp; <a class="btn alt" href="#how">How it works</a></p>
+      <p><a class="btn" href="demo/" data-count="cta-demo">See your dormant revenue</a> &nbsp; <a class="btn alt" href="https://github.com/holdouthq/holdouthq.github.io/issues/new?template=estimate-request.yml" data-count="cta-estimate">Send me my estimate</a></p>
     </div>
     <div class="lift" aria-label="How lift is measured">
       <div class="note">How we bill — an illustration, not a result</div>
@@ -98,6 +98,14 @@ footer{border-top:1px solid var(--line)}
   <p class="note">We are not lawyers and this is not legal advice; campaigns follow the federal rules at 47 CFR 64.1200 and are reviewed per state.</p>
 </div></section>
 
-<footer class="band" style="padding-block:28px"><div class="wrap note">Holdout · Customer reactivation for home-service businesses, billed on measured lift.</div></footer>
+<section class="band" id="estimate" style="background:var(--card)"><div class="wrap">
+  <h2>Get your free dormant revenue estimate</h2>
+  <p class="lede">Tell us your company, city and trade. We send back an estimate of the repeat work in your customer list, built from public information and clearly labeled as an estimate, plus three sample win-back messages and a one-page compliance checklist. No data upload, no obligation.</p>
+  <p><a class="btn" href="https://github.com/holdouthq/holdouthq.github.io/issues/new?template=estimate-request.yml" data-count="cta-estimate">Send me my dormant revenue estimate</a></p>
+  <p class="note">The request form is on GitHub and is public, so share business details only. Never send customer data.</p>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap note">Holdout · Customer reactivation for home-service businesses, billed on measured lift.<br>This site counts anonymous page events (no cookies, no personal or customer data) and honors Do Not Track.</div></footer>
+<script src="count.js" defer></script>
 </body>
 </html>
